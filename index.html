@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#020713">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="WYF，圣诞快乐。这里有一棵只为你亮起的圣诞树，还有一封写给你的信。">
+<meta name="description" content="WYF小宝宝，圣诞快乐。这里有一棵只为你亮起的圣诞树，还有一封写给你的信。">
 <meta property="og:title" content="有一棵圣诞树，只为 WYF 亮起">
 <meta property="og:description" content="轻触拆开这份圣诞礼物，收下今晚的星光。">
 <title>给 WYF 的圣诞树</title>
@@ -157,6 +157,10 @@ button *{pointer-events:none;}
 }
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){.monogram{color:#f7d28b;-webkit-text-fill-color:#f7d28b;}}
 .opened .monogram{opacity:1;transform:translate(-50%,-50%) scale(1);}
+.monogram-main{display:inline-block;}
+.monogram-nick{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;font-family:var(--serif);font-style:normal;font-weight:500;font-size:.2em;line-height:1.2;letter-spacing:.22em;text-indent:.22em;color:#f8d99a;-webkit-text-fill-color:#f8d99a;text-shadow:0 0 14px rgba(255,188,96,.45);filter:none;}
+.monogram-nick::before,.monogram-nick::after{content:"";width:18px;height:1px;background:linear-gradient(90deg,rgba(243,203,130,0),rgba(243,203,130,.7));}
+.monogram.has-nick::after{display:none;}
 .monogram::after{content:"";position:absolute;left:50%;bottom:-12px;width:58px;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,221,154,.68),transparent);}
 .hero{
   position:relative;z-index:2;width:min(100%,500px);pointer-events:auto;text-align:center;
@@ -326,7 +330,7 @@ button *{pointer-events:none;}
   <div class="grain" aria-hidden="true"></div>
 
   <header class="topbar" id="topbar">
-    <div class="brand" aria-hidden="true">MERRY CHRISTMAS · <b data-initials>WYF</b></div>
+    <div class="brand" aria-hidden="true">MERRY CHRISTMAS · <b data-initials="short">WYF</b></div>
     <button class="sound" id="soundBtn" type="button" aria-label="关闭音乐" title="关闭音乐">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 9.5h3.2L12 5.4v13.2l-4.8-4.1H4z"/>
@@ -338,10 +342,10 @@ button *{pointer-events:none;}
   </header>
 
   <main class="experience" id="experience" aria-hidden="true">
-    <div class="monogram" id="monogram" data-initials aria-hidden="true">WYF</div>
+    <div class="monogram" id="monogram" aria-hidden="true">WYF</div>
     <section class="hero" id="hero" aria-label="给 WYF 的圣诞祝福">
-      <p class="hero-top">TO MY DEAREST <span data-initials>WYF</span></p>
-      <h1>圣诞快乐，<span class="name" data-initials>WYF</span></h1>
+      <p class="hero-top">TO MY DEAREST <span data-initials="nick">WYF</span></p>
+      <h1>圣诞快乐，<span class="name" data-initials="short">WYF</span></h1>
       <p class="hero-copy"><span class="copy-line">愿这棵只为你亮起的小树，</span><span class="copy-line">把整个冬天都变得温柔。</span></p>
       <div class="hero-actions">
         <button class="letter-btn" id="letterBtn" type="button" aria-haspopup="dialog" aria-controls="letterModal">
@@ -420,7 +424,7 @@ button *{pointer-events:none;}
         </svg>
       </div>
       <h1>有一棵小树<span class="gold-line">只为你亮起</span></h1>
-      <p class="cover-sub">一份只属于 <b data-initials>WYF</b> 的圣诞礼物</p>
+      <p class="cover-sub">一份只属于 <b data-initials="nick">小伊</b> 的圣诞礼物</p>
       <button class="open-btn" id="openBtn" type="button">
         <span class="btn-label">拆开这份礼物</span>
         <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
@@ -442,11 +446,11 @@ button *{pointer-events:none;}
         <p class="salute">亲爱的 <span data-initials>WYF</span>：</p>
         <p class="indent">圣诞快乐。想把今晚的星光都摘下来送给你，可又觉得，它们都不及你笑起来好看。</p>
         <p class="indent">愿这棵只为你亮起的小树，替我陪着你，把每一个平凡的日子都照得亮晶晶的。愿你所念皆如愿，所行皆坦途，眼里永远有光。</p>
-        <p class="indent">谢谢你出现在我的生活里，让普通的冬天也有了值得期待的理由。往后的每一个圣诞，我都想陪你一起看雪。</p>
+        <p class="indent">谢谢你出现在我的生活里，让普通的冬天也有了值得期待的理由。往后的每一个圣诞，我都想陪你一起。</p>
         <p class="indent">今晚记得许个愿——悄悄告诉我，我来帮你实现。</p>
-        <p class="letter-sign">—— 爱你的我</p>
+        <p class="letter-sign">—— 爱你的小羊大帅逼（嘻嘻嘻）</p>
       </div>
-      <p class="letter-foot">MERRY CHRISTMAS · <span data-initials>WYF</span></p>
+      <p class="letter-foot">MERRY CHRISTMAS · <span data-initials="short">WYF</span></p>
     </article>
   </div>
 
@@ -460,8 +464,8 @@ button *{pointer-events:none;}
   'use strict';
 
   var CONFIG = {
-    initials: 'WYF',
-    wishes: ['愿望已收下 ✨','要天天开心呀','今晚的梦要甜甜的','想把所有好运都给你','想你啦 ♥','星星替我拥抱你']
+    initials: 'WYF（小伊小宝贝）',
+    wishes: ['愿望已收下 ✨','要天天开心呀','今晚的梦要甜甜的','想把所有好运都给你','想你啦 ♥','最喜欢你']
   };
 
   var app = document.getElementById('app');
@@ -482,17 +486,40 @@ button *{pointer-events:none;}
   var flash = document.getElementById('flash');
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+  function identityParts(){
+    var full = String(CONFIG.initials || 'WYF').replace(/\s+/g,' ').trim();
+    var m = full.match(/^(.+?)\s*[（(]\s*(.+?)\s*[）)]\s*$/);
+    if(m){ return { full: full, short: m[1].trim(), nick: m[2].trim() }; }
+    return { full: full, short: full, nick: full };
+  }
   function applyInitials(){
+    var id = identityParts();
     var nodes = document.querySelectorAll('[data-initials]');
-    for(var i=0;i<nodes.length;i++){ nodes[i].textContent = CONFIG.initials; }
+    for(var i=0;i<nodes.length;i++){
+      var kind = nodes[i].getAttribute('data-initials');
+      nodes[i].textContent = kind === 'short' ? id.short : (kind === 'nick' ? id.nick : id.full);
+    }
+    monogram.textContent = '';
+    var monoMain = document.createElement('span');
+    monoMain.className = 'monogram-main';
+    monoMain.textContent = id.short;
+    monogram.appendChild(monoMain);
+    var showNick = !!id.nick && id.nick !== id.short;
+    monogram.classList.toggle('has-nick', showNick);
+    if(showNick){
+      var monoNick = document.createElement('span');
+      monoNick.className = 'monogram-nick';
+      monoNick.textContent = id.nick;
+      monogram.appendChild(monoNick);
+    }
     var giftInitials = document.getElementById('giftInitials');
-    if(giftInitials){ giftInitials.textContent = CONFIG.initials; }
-    document.title = '给 ' + CONFIG.initials + ' 的圣诞树';
-    var desc = document.querySelector('meta[name="description"]');
-    if(desc){ desc.setAttribute('content', CONFIG.initials + '，圣诞快乐。这里有一棵只为你亮起的圣诞树，还有一封写给你的信。'); }
+    if(giftInitials){ giftInitials.textContent = id.short; }
+    document.title = '给 ' + id.full + ' 的圣诞树';
+    /* Keep the hand-written meta description in <head>; do not overwrite it. */
     var og = document.querySelector('meta[property="og:title"]');
-    if(og){ og.setAttribute('content', '有一棵圣诞树，只为 ' + CONFIG.initials + ' 亮起'); }
-    canvas.setAttribute('aria-label', '一棵为 ' + CONFIG.initials + ' 点亮的圣诞树，树身上有金色字母 ' + CONFIG.initials);
+    if(og){ og.setAttribute('content', '有一棵圣诞树，只为 ' + id.full + ' 亮起'); }
+    hero.setAttribute('aria-label', '给 ' + id.full + ' 的圣诞祝福');
+    canvas.setAttribute('aria-label', '一棵为 ' + id.full + ' 点亮的圣诞树，树身上有金色字母 ' + id.short);
   }
   applyInitials();
 
